@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- ══════════════════════════════════════════
+             DATABASE CONNECTION SETTINGS
+             Update these values to match your MySQL setup
+             ══════════════════════════════════════════ -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/student_db?createDatabaseIfNotExist=true&amp;useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true
+        </property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">12092005</property>
+
+        <!-- ══════════════════════════════════════════
+             HIBERNATE SETTINGS
+             ══════════════════════════════════════════ -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- Auto-create / update tables on startup -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Print SQL to console (set false to silence) -->
+        <property name="hibernate.show_sql">false</property>
+        <property name="hibernate.format_sql">false</property>
+
+        <!-- Connection pool size -->
+        <property name="hibernate.connection.pool_size">5</property>
+
+        <!-- ══════════════════════════════════════════
+             ENTITY MAPPINGS
+             ══════════════════════════════════════════ -->
+        <mapping class="com.demo1.StudentManagement.entity.Student"/>
+        <mapping class="com.demo1.StudentManagement.entity.Course"/>
+
+    </session-factory>
+</hibernate-configuration>
